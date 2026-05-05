@@ -31,7 +31,14 @@
             <div>
                 <p class="text-gray-500 text-sm">Remaining Hours</p>
                 <h1 class="text-3xl font-bold text-gray-800"><%= @remaining_hours.round(2) %> hrs</h1>
-                <p class="text-blue-500 text-sm mt-1">Target: 400 hrs</p>
+                <div class="flex items-center justify-center gap-2">
+                    <p class="text-blue-500 text-sm">
+                        Target: <%= @setting.target_hours %> hrs
+                    </p>
+                    <%= link_to edit_setting_path do %>
+                        <i class="fa-solid fa-pen-to-square text-blue-500 text-sm"></i>
+                    <% end %>
+                </div>
             </div>
         </div>
     </div>

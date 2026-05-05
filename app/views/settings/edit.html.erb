@@ -1,0 +1,28 @@
+<div class="flex items-center justify-center">
+  <div class="bg-white shadow-md rounded-2xl p-6 w-full max-w-md">
+
+    <h2 class="text-xl font-semibold text-gray-800 text-center mb-6">
+      Edit Target Hours
+    </h2>
+
+    <%= form_with model: @setting, url: setting_path, method: :patch, class: "space-y-4" do |f| %>
+
+      <div>
+        <%= f.label :target_hours, "Target Hours", class: "block text-sm font-medium text-gray-600 mb-1" %>
+        <%= f.number_field :target_hours, step: 0.5,
+              class: "w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <%= link_to root_path, class: "inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition" do %>
+          <i class="fa-solid fa-arrow-left"></i>
+        <% end %>
+
+        <%= f.submit "Save Changes",
+              class: "bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition" %>
+      </div>
+
+    <% end %>
+
+  </div>
+</div>

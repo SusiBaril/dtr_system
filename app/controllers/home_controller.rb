@@ -9,6 +9,7 @@ class HomeController < ApplicationController
       elapsed_hours = (Time.current - @last_attendance.time_in) / 3600.0
       @remaining_hours -= elapsed_hours
     end
+    @setting = Setting.first
   end
 
   def time_in
