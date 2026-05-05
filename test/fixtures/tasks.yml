@@ -4,8 +4,5 @@ one:
   title: MyString
   description: MyText
   attendance: one
+  user: one
 
-two:
-  title: MyString
-  description: MyText
-  attendance: two

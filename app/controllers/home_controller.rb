@@ -1,4 +1,5 @@
 class HomeController < ApplicationController
+  before_action :authenticate_user!
   def index
     @last_attendance = Attendance.where(date: Date.current, time_out: nil).last
     @timed_in = @last_attendance.present?
@@ -13,24 +14,35 @@ class HomeController < ApplicationController
   end
 
   def time_in
-    Attendance.create(date: Date.current, time_in: Time.current.in_time_zone("Asia/Manila"))
+    @attendance = Attendance.new(
+      user: current_user,
+      date: Date.current,
+      time_in: Time.current
+    )
+
+    @attendance.save!
     redirect_to root_path
   end
 
   def time_out
-    attendance = Attendance.where(date: Date.current, time_out: nil).last
+    attendance = Attendance.find_by(date: Date.current, time_out: nil)
 
-    if attendance
-      time_out_now = Time.current.in_time_zone("Asia/Manila")
+    return redirect_to root_path unless attendance
 
-      attendance.update(time_out: time_out_now)
+    time_out_now = Time.current.in_time_zone("Asia/Manila")
+    time_in = attendance.time_in.in_time_zone("Asia/Manila")
 
-      elapsed_seconds = (time_out_now - attendance.time_in.in_time_zone("Asia/Manila")).to_i
-      rendered_hours = elapsed_seconds / 3600.0
+    elapsed_seconds = (time_out_now - time_in).to_i
+    rendered_hours = elapsed_seconds / 3600.0
 
-      attendance.update(rendered_hours: rendered_hours)
+    ActiveRecord::Base.transaction do
+      attendance.update!(
+        time_out: time_out_now,
+        rendered_hours: rendered_hours
+      )
 
-      attendance.tasks.create(
+      current_user.tasks.create!(
+        attendance: attendance,
         title: "Daily Journal - #{attendance.date}",
         description: "Write your daily tasks and reflection for #{attendance.date}"
       )

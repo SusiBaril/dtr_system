@@ -2,10 +2,11 @@ class Attendance < ApplicationRecord
   extend FriendlyId
   friendly_id :slug_label, use: :slugged
 
-  has_many :tasks, dependent: :destroy
+  belongs_to :user
+  has_many :tasks, dependent: :destroy, inverse_of: :attendance
 
   def slug_label
     return "dtr-unknown" if time_in.blank?
-    time_in.strftime("dtr-%Y-%m-%d")
+    "#{time_in.strftime('dtr-%Y-%m-%d')}-#{SecureRandom.hex(3)}"
   end
 end

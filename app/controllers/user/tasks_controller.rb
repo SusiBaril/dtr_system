@@ -1,25 +1,27 @@
 class User::TasksController < ApplicationController
+  before_action :authenticate_user!
+
   def index
-    @tasks = Task.includes(:attendance).order(created_at: :desc)
+    @tasks = current_user.tasks.includes(:attendance).order(created_at: :desc)
   end
 
   def show
-    @task = Task.find(params[:id])
+    @task = current_user.tasks.find(params[:id])
   end
 
   def new
-    @task = Task.new
+    @task = current_user.tasks.new
   end
 
   def create
-    attendance = Attendance.find_by(date: Date.current)
+    attendance = current_user.attendances.find_by(date: Date.current)
 
     unless attendance
       redirect_to user_tasks_path, alert: "No attendance found for today"
       return
     end
 
-    @task = Task.new(task_params)
+    @task = current_user.tasks.new(task_params)
     @task.attendance = attendance
 
     if @task.save
@@ -30,11 +32,11 @@ class User::TasksController < ApplicationController
   end
 
   def edit
-    @task = Task.find(params[:id])
+    @task = current_user.tasks.find(params[:id])
   end
 
   def update
-    @task = Task.find(params[:id])
+    @task = current_user.tasks.find(params[:id])
 
     if @task.update(task_params)
       redirect_to user_task_path(@task)
@@ -44,7 +46,7 @@ class User::TasksController < ApplicationController
   end
 
   def destroy
-    @task = Task.find(params[:id])
+    @task = current_user.tasks.find(params[:id])
     @task.destroy
 
     redirect_to user_tasks_path, notice: "Task deleted successfully"

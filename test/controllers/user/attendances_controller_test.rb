@@ -1,6 +1,13 @@
 require "test_helper"
 
 class AttendancesControllerTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
+  setup do
+    @user = users(:one)
+    sign_in @user
+  end
+
   setup do
     @attendance = attendances(:one)
   end
