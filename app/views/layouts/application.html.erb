@@ -34,12 +34,16 @@
       </div>
 
       <% if user_signed_in? %>
-      <div class="hidden md:flex items-center justify-center flex-1">
-        <%= render "shared/navbar" %>
-      </div>
-      <% else %>
-       <div class="hidden md:flex items-center justify-center flex-1">
+        <div class="hidden md:flex items-center justify-center flex-1">
           
+          <% if current_user.admin? %>
+            <%= render "shared/admin_navbar" %>
+
+          <% elsif current_user.intern? %>
+            <%= render "shared/navbar" %>
+
+          <% end %>
+
         </div>
       <% end %>
 

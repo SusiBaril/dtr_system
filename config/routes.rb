@@ -6,6 +6,7 @@ Rails.application.routes.draw do
 
   # Admin Routes
   namespace :admin do
+    get "interns/index"
     get "attendances/index"
     get "attendances/show"
     get "dashboard/index"

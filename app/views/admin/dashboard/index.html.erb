@@ -1,2 +1,60 @@
-<h1>Admin::Dashboard#index</h1>
-<p>Find me in app/views/admin/dashboard/index.html.erb</p>
+<div class="grid grid-cols-3 gap-4">
+  <div class="bg-white shadow rounded-xl p-6">
+    <h1 class="text-xl font-semibold mb-4">Total Interns</h1>
+    <h2 class="text-4xl font-semibold text-center">0</h2>
+  </div>
+
+  <div class="bg-white shadow rounded-xl p-6">
+    <h1 class="text-xl font-semibold mb-4">Currently Active</h1>
+    <h2 class="text-4xl font-semibold text-center">0</h2>
+  </div>
+
+  <div class="bg-white shadow rounded-xl p-6">
+    <h1 class="text-xl font-semibold mb-4">Offline Interns</h1>
+    <h2 class="text-4xl font-semibold text-center">0</h2>
+  </div>
+</div>
+
+<div class="grid grid-cols-3 gap-4 mt-6">
+  <div class="bg-white shadow rounded-xl p-6">
+    <h1 class="text-xl font-semibold mb-4">Today's Attendance</h1>
+    <table class="border border-black w-full mt-10">
+        <tr class="border border-black">
+            <th class="p-3 text-lg">Name</th>
+            <th class="p-3 text-lg">Status</th>
+        </tr>
+        <tr class="border border-black text-center">
+            <td class="p-3">John Doe</td>
+            <td class="p-3">Active</td>
+        </tr>
+    </table>
+  </div>
+
+  <div class="bg-white shadow rounded-xl p-6">
+    <h1 class="text-xl font-semibold mb-4">Recent Time Logs</h1>
+    <table class="border border-black w-full mt-10">
+        <tr class="border border-black">
+            <th class="p-3 text-lg">Name</th>
+            <th class="p-3 text-lg">Time</th>
+        </tr>
+        <tr class="border border-black text-center">
+            <td class="p-3">John Doe</td>
+            <td class="p-3">8:00AM</td>
+        </tr>
+    </table>
+  </div>
+
+  <div class="bg-white shadow rounded-xl p-6">
+    <h1 class="text-xl font-semibold mb-4">Top Rendered Hours</h1>
+    <table class="border border-black w-full mt-10">
+        <tr class="border border-black">
+            <th class="p-3 text-lg">Name</th>
+            <th class="p-3 text-lg">Rendered Hours</th>
+        </tr>
+        <tr class="border border-black text-center">
+            <td class="p-3">John Doe</td>
+            <td class="p-3">8hrs 1min</td>
+        </tr>
+    </table>
+  </div>
+</div>
