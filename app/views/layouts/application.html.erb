@@ -33,9 +33,15 @@
         DTR System
       </div>
 
+      <% if user_signed_in? %>
       <div class="hidden md:flex items-center justify-center flex-1">
         <%= render "shared/navbar" %>
       </div>
+      <% else %>
+       <div class="hidden md:flex items-center justify-center flex-1">
+          
+        </div>
+      <% end %>
 
       <div class="flex items-center gap-4">
 
@@ -51,17 +57,17 @@
           <%= button_to "Logout",
                 destroy_user_session_path,
                 method: :delete,
-                class: "bg-red-500 hover:bg-red-600 text-white text-sm px-4 py-2 rounded-lg transition" %>
+                class: "bg-red-500 hover:bg-red-600 text-white text-sm px-4 py-2 rounded-lg transition cursor-pointer" %>
 
         <% else %>
 
           <%= link_to "Login",
                 new_user_session_path,
-                class: "text-sm text-gray-700 hover:text-blue-600 transition" %>
+                class: "text-sm text-gray-700 hover:text-blue-600 transition cursor-pointer" %>
 
           <%= link_to "Sign Up",
                 new_user_registration_path,
-                class: "text-sm bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition" %>
+                class: "text-sm bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition cursor-pointer" %>
 
         <% end %>
 
