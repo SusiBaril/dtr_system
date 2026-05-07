@@ -12,4 +12,9 @@ module ActiveSupport
 
     # Add more helper methods to be used by all tests here...
   end
+
+  class ActiveSupport::TestCase
+    include Devise::Test::IntegrationHelpers  # add this line
+    fixtures :all
+  end
 end
