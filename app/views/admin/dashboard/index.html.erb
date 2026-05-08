@@ -1,60 +1,86 @@
 <div class="grid grid-cols-3 gap-4">
   <div class="bg-white shadow rounded-xl p-6">
     <h1 class="text-xl font-semibold mb-4">Total Interns</h1>
-    <h2 class="text-4xl font-semibold text-center">0</h2>
+    <h2 class="text-4xl font-semibold text-center"><%= @total_interns %></h2>
   </div>
 
   <div class="bg-white shadow rounded-xl p-6">
     <h1 class="text-xl font-semibold mb-4">Currently Active</h1>
-    <h2 class="text-4xl font-semibold text-center">0</h2>
+    <h2 class="text-4xl font-semibold text-center"><%= @active_interns %></h2>
   </div>
 
   <div class="bg-white shadow rounded-xl p-6">
     <h1 class="text-xl font-semibold mb-4">Offline Interns</h1>
-    <h2 class="text-4xl font-semibold text-center">0</h2>
+    <h2 class="text-4xl font-semibold text-center"><%= @offline_interns %></h2>
   </div>
 </div>
 
-<div class="grid grid-cols-3 gap-4 mt-6">
-  <div class="bg-white shadow rounded-xl p-6">
-    <h1 class="text-xl font-semibold mb-4">Today's Attendance</h1>
-    <table class="border border-black w-full mt-10">
-        <tr class="border border-black">
+<div class="grid grid-cols-2 gap-4 mt-6">
+    <div class="bg-white shadow rounded-xl p-6">
+        <h1 class="text-xl font-semibold mb-4">Today's Attendance</h1>
+        <table class="w-full mt-10">
+            <tr>
             <th class="p-3 text-lg">Name</th>
             <th class="p-3 text-lg">Status</th>
-        </tr>
-        <tr class="border border-black text-center">
-            <td class="p-3">John Doe</td>
-            <td class="p-3">Active</td>
-        </tr>
-    </table>
-  </div>
+            </tr>
+            <% @attendances.each do |attendance| %>
+            <tr class="border-t border-gray-400 text-center">
+                <td class="p-3"><%= attendance.user.username %></td>
+                <td class="p-3">
+                <% if attendance.time_out.nil? %>
+                    <span class="bg-green-100 text-green-700 text-sm font-medium px-3 py-1 rounded-full">Active</span>
+                <% else %>
+                    <span class="bg-gray-100 text-gray-500 text-sm font-medium px-3 py-1 rounded-full">Offline</span>
+                <% end %>
+                </td>
+            </tr>
+            <% end %>
+        </table>
+        <div class="mt-4 flex justify-center">
+            <%= paginate @attendances, param_name: :attendance_page %>
+        </div>
+    </div>
 
-  <div class="bg-white shadow rounded-xl p-6">
-    <h1 class="text-xl font-semibold mb-4">Recent Time Logs</h1>
-    <table class="border border-black w-full mt-10">
-        <tr class="border border-black">
+    <div class="bg-white shadow rounded-xl p-6">
+        <h1 class="text-xl font-semibold mb-4">Recent Time Logs</h1>
+        <table class="w-full mt-10">
+            <tr>
             <th class="p-3 text-lg">Name</th>
             <th class="p-3 text-lg">Time</th>
-        </tr>
-        <tr class="border border-black text-center">
-            <td class="p-3">John Doe</td>
-            <td class="p-3">8:00AM</td>
-        </tr>
-    </table>
-  </div>
+            </tr>
+            <% @recent_logs.each do |log| %>
+            <tr class="border-t border-gray-400 text-center">
+                <td class="p-3"><%= log.user.username %></td>
+                <td class="p-3"><%= log.time_in.strftime("%I:%M %p") %></td>
+            </tr>
+            <% end %>
+        </table>
+        <div class="mt-4 flex justify-center">
+            <%= paginate @recent_logs, param_name: :page %>
+        </div>
+    </div>
+</div>
 
-  <div class="bg-white shadow rounded-xl p-6">
-    <h1 class="text-xl font-semibold mb-4">Top Rendered Hours</h1>
-    <table class="border border-black w-full mt-10">
-        <tr class="border border-black">
+<div class="grid grid-cols-1 gap-4 mt-6">
+    <div class="bg-white shadow rounded-xl p-6">
+        <h1 class="text-xl font-semibold mb-4">Rendered Hours</h1>
+        <table class="w-full mt-10">
+            <tr>
             <th class="p-3 text-lg">Name</th>
             <th class="p-3 text-lg">Rendered Hours</th>
-        </tr>
-        <tr class="border border-black text-center">
-            <td class="p-3">John Doe</td>
-            <td class="p-3">8hrs 1min</td>
-        </tr>
-    </table>
-  </div>
+            </tr>
+            <% @top_hours.each do |user| %>
+            <tr class="border-t border-gray-400 text-center">
+                <td class="p-3"><%= user.username %></td>
+                <td class="p-3">
+                <% total = user.total_hours.to_f %>
+                <%= "#{total.to_i}hrs #{((total % 1) * 60).to_i}min" %>
+                </td>
+            </tr>
+            <% end %>
+        </table>
+        <div class="mt-4 flex justify-center">
+            <%= paginate @top_hours, param_name: :top_page %>
+        </div>
+    </div>
 </div>

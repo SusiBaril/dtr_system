@@ -3,18 +3,29 @@
 </div>
 
 <div>
-  <table class="border border-black w-full mt-10">
-        <tr class="border border-black">
-            <th class="p-3 text-lg">Name</th>
-            <th class="p-3 text-lg">Status</th>
-            <th class="p-3 text-lg">School</th>
-            <th class="p-3 text-lg">Remaining Hour</th>
-        </tr>
-        <tr class="border border-black text-center">
-            <td class="p-3">John Doe</td>
-            <td class="p-3">Active</td>
-            <td class="p-3">University of the Philippines</td>
-            <td class="p-3">20hrs</td>
-        </tr>
-    </table>
+  <table class="bg-white shadow rounded-xl w-full mt-10">
+    <tr>
+      <th class="p-3 text-lg">Name</th>
+      <th class="p-3 text-lg">Status</th>
+      <th class="p-3 text-lg">School</th>
+      <th class="p-3 text-lg">Remaining Hours</th>
+    </tr>
+    <% @interns.each do |intern| %>
+      <% today_attendance = intern.attendances.find { |a| a.date == Date.today && a.time_out.nil? } %>
+      <% total_rendered = intern.attendances.sum { |a| a.rendered_hours.to_f } %>
+      <% remaining = intern.target_hour.to_f - total_rendered %>  
+      <tr class="border-t border-gray-200 text-center">
+        <td class="p-3"><%= intern.username %></td>
+        <td class="p-3">
+          <% if today_attendance %>
+            <span class="bg-green-100 text-green-700 text-sm font-medium px-3 py-1 rounded-full">Active</span>
+          <% else %>
+            <span class="bg-gray-100 text-gray-500 text-sm font-medium px-3 py-1 rounded-full">Offline</span>
+          <% end %>
+        </td>
+        <td class="p-3"><%= intern.school %></td>
+        <td class="p-3"><%= remaining.round(2) %> hrs</td>
+      </tr>
+    <% end %>
+  </table>
 </div>

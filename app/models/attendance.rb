@@ -9,4 +9,8 @@ class Attendance < ApplicationRecord
     return "dtr-unknown" if time_in.blank?
     "#{time_in.strftime('dtr-%Y-%m-%d')}-#{SecureRandom.hex(3)}"
   end
+
+  def status
+    time_out.nill? ? "Active" : "Offline"
+  end
 end

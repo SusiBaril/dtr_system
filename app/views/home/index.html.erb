@@ -33,11 +33,8 @@
                 <h1 class="text-3xl font-bold text-gray-800"><%= @remaining_hours.round(2) %> hrs</h1>
                 <div class="flex items-center justify-center gap-2">
                     <p class="text-blue-500 text-sm">
-                        Target: <%= @setting.target_hours %> hrs
+                        Target: <%= current_user.target_hour %> hrs
                     </p>
-                    <%= link_to edit_setting_path do %>
-                        <i class="fa-solid fa-pen-to-square text-blue-500 text-sm"></i>
-                    <% end %>
                 </div>
             </div>
         </div>
@@ -68,7 +65,7 @@
     <div class="text-center uppercase text-2xl">
         <h2 class="text-2xl font-bold mt-10">Attendance History</h2>
     </div>
-    <table class="border border-black w-full mt-10">
+    <table class="bg-white border border-black w-full mt-10">
         <tr class="border border-black">
             <th class="p-3 text-lg">Date</th>
             <th class="p-3 text-lg">Time In</th>
